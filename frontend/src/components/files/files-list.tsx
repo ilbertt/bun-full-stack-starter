@@ -26,8 +26,8 @@ export function FilesList() {
 
   if (files.length === 0) {
     return (
-      <div className="rounded-lg border border-gray-200 border-dashed p-8 text-center dark:border-gray-800">
-        <p className="font-medium text-gray-700 text-sm dark:text-gray-300">No files yet</p>
+      <div className="rounded-lg border border-dashed border-gray-200 p-8 text-center dark:border-gray-800">
+        <p className="text-sm font-medium text-gray-700 dark:text-gray-300">No files yet</p>
         <p className={MESSAGE_CLASS_NAME}>Anything you upload shows up here.</p>
       </div>
     );
@@ -39,7 +39,7 @@ export function FilesList() {
         {files.map((file) => (
           <li key={file.id} className="flex items-center gap-4 p-3">
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-sm">{file.name}</p>
+              <p className="truncate text-sm font-medium">{file.name}</p>
               <p className={META_CLASS_NAME}>
                 {formatBytes(file.size)} · {file.contentType || 'unknown type'} ·{' '}
                 {file.createdAt.toLocaleString()}

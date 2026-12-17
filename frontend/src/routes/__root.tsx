@@ -49,13 +49,13 @@ function RouteComponent() {
           </Link>
         )}
         {/* A plain anchor, not a `Link`: the docs page is rendered by the server, not the router. */}
-        <a href={OPENAPI_PATH} className="text-gray-500 text-sm hover:underline dark:text-gray-400">
+        <a href={OPENAPI_PATH} className="text-sm text-gray-500 hover:underline dark:text-gray-400">
           API docs
         </a>
         <div className="ml-auto flex items-center gap-3 text-base">
           {session ? (
             <>
-              <span className="text-gray-500 text-sm dark:text-gray-400">{session.user.email}</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">{session.user.email}</span>
               <SignOutButton />
             </>
           ) : (

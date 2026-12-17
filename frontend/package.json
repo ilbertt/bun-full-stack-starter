@@ -9,22 +9,22 @@
   },
   "dependencies": {
     "@elysiajs/eden": "^1.4.9",
-    "@tanstack/react-form": "^1.33.5",
-    "@tanstack/react-query": "^5.104.0",
-    "@tanstack/react-router": "^1.170.41",
-    "@tanstack/react-router-devtools": "^1.167.2",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-router-devtools": "^1.167.5",
     "better-auth": "catalog:",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "tailwindcss": "^4.3.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/router-plugin": "^1.168.42",
-    "@types/react": "^19.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-plugin": "^1.170.1",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "backend": "workspace:*",
-    "vite": "^8.3.2"
+    "vite": "^8.4.4"
   }
 }

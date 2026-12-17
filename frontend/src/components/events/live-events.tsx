@@ -46,7 +46,7 @@ export function LiveEvents() {
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-gray-200 p-4 dark:border-gray-800">
       <div className="flex items-center gap-2">
-        <h4 className="font-medium text-sm">Socket</h4>
+        <h4 className="text-sm font-medium">Socket</h4>
         <span
           className={META_CLASS_NAME}
           title={connected ? 'Subscribed to /api/events' : 'Reconnecting…'}

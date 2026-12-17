@@ -20,13 +20,13 @@ The app runs on Bun throughout; `engines.node` explicitly says to use Bun instea
   Schemas live beside the controller in `model.ts`.
 - Imports use the `#*` subpath mapping (`#lib/env.ts`, `#services/plugins.ts`), with the `.ts`
   extension. The frontend uses relative paths — it has no mapping.
-- Every route declares its `body`/`response` schemas. They are what validates the request *and*
+- Every route declares its `body`/`response` schemas. They are what validates the request _and_
   what generates `/openapi`, so an undeclared response is an undocumented one.
 - A route needing a session opts in with `.guard({ auth: true })` and reads `user`/`session` off
   its context. Every query is scoped by the owner's id in the `WHERE` clause.
 - A websocket is a route like any other: `.ws()` takes the same `auth` macro — the upgrade is
   refused with a 401 before it connects — and its `body`/`response` schemas validate what arrives
-  *and* what goes out. Answer with `ws.send`, never by returning the message: as of Elysia 1.4.29
+  _and_ what goes out. Answer with `ws.send`, never by returning the message: as of Elysia 1.4.29
   a returned value has its `response` check inverted, so the valid one is what gets rejected.
 - Services are instantiated once in `services/plugins.ts` and handed to controllers through an
   Elysia `.decorate` plugin. Don't construct one inside a handler.
