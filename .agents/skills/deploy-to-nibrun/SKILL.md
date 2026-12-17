@@ -1,4 +1,5 @@
 ---
+
 name: deploy-to-nibrun
 description: Deploy a compiled binary to nibrun and run it as an HTTPS service. Use when asked to deploy, ship, host or run a self-contained server binary (Bun, Go, Rust, Zig, C) or a folder of static assets on nibrun, when working in a repo that targets nibrun, or when deciding whether nibrun fits an app.
 ---
@@ -35,7 +36,7 @@ asks the user to run it rather than trying to drive it.
 ## 2. Build the binary
 
 One self-contained `linux-x86_64` file — static, or dynamically linked against glibc, which the
-rootfs carries. It has to be built *for* that target: a binary compiled on a Mac, or for arm64, is
+rootfs carries. It has to be built _for_ that target: a binary compiled on a Mac, or for arm64, is
 the most common reason a first deploy never boots.
 
 **If the repo already builds one, run its build.** A project that ships a binary usually wraps more
@@ -282,19 +283,19 @@ HTTPS requests pass through Cloudflare's global network.
 
 Everything the binary can count on, and nothing else:
 
-| | |
-| --- | --- |
-| Platform | Linux **x86_64**, glibc (Debian rootfs) |
-| Working directory | `/app` — a tmpfs the app does not own |
-| Persistent volume | `/app/data` — 8 GiB, survives every redeploy. `NIBRUN_DATA_DIR` names it. Not `noexec`: a file unpacked here can be exec'd in place |
-| Port | `NIBRUN_HTTP_PORT`, and `PORT` beside it; the app **must** listen on it, on `0.0.0.0` |
-| Own hostname | `NIBRUN_HOSTNAME` is set by the guest to the app's own `<slug>.nibrun.app` |
-| Second port | Only with `--extra-public-port`: `NIBRUN_EXTRA_PUBLIC_PORT` on `NIBRUN_PUBLIC_IPV4`, TCP and UDP, assigned rather than chosen, and reached at that number and no other |
-| Ephemeral | `TMPDIR=/tmp` is a tmpfs of **64 MiB** — a quarter of the RAM — and is lost on restart. So is everything outside `/app/data` |
-| Programs | `/bin/sh` and `crontab` are available. Ship other tools yourself; there is no `tar` or `unzip` |
-| Resources | 1 vCPU, 256 MiB RAM |
-| `HOME` | `/app`, which the app cannot write: a binary that puts a cache or a config file under `~` dies of `EACCES` before it ever serves. `/app/data` is the only path it can write |
-| URL | `https://<slug>.nibrun.app`, live as soon as it boots |
+|                   |                                                                                                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Platform          | Linux **x86_64**, glibc (Debian rootfs)                                                                                                                                     |
+| Working directory | `/app` — a tmpfs the app does not own                                                                                                                                       |
+| Persistent volume | `/app/data` — 8 GiB, survives every redeploy. `NIBRUN_DATA_DIR` names it. Not `noexec`: a file unpacked here can be exec'd in place                                         |
+| Port              | `NIBRUN_HTTP_PORT`, and `PORT` beside it; the app **must** listen on it, on `0.0.0.0`                                                                                       |
+| Own hostname      | `NIBRUN_HOSTNAME` is set by the guest to the app's own `<slug>.nibrun.app`                                                                                                  |
+| Second port       | Only with `--extra-public-port`: `NIBRUN_EXTRA_PUBLIC_PORT` on `NIBRUN_PUBLIC_IPV4`, TCP and UDP, assigned rather than chosen, and reached at that number and no other      |
+| Ephemeral         | `TMPDIR=/tmp` is a tmpfs of **64 MiB** — a quarter of the RAM — and is lost on restart. So is everything outside `/app/data`                                                |
+| Programs          | `/bin/sh` and `crontab` are available. Ship other tools yourself; there is no `tar` or `unzip`                                                                              |
+| Resources         | 1 vCPU, 256 MiB RAM                                                                                                                                                         |
+| `HOME`            | `/app`, which the app cannot write: a binary that puts a cache or a config file under `~` dies of `EACCES` before it ever serves. `/app/data` is the only path it can write |
+| URL               | `https://<slug>.nibrun.app`, live as soon as it boots                                                                                                                       |
 
 The guest sets three names of its own — `NIBRUN_HTTP_PORT`, `NIBRUN_HOSTNAME`, `NIBRUN_DATA_DIR` —
 and any of them you set yourself is ignored, as is `PORT`, which carries the same number as

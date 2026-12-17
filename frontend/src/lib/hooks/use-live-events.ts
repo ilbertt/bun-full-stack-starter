@@ -28,8 +28,7 @@ export type ServerMessage = Parameters<Parameters<EventsSocket['subscribe']>[0]>
  * only way a round trip is visible at all.
  */
 type LogEntryBody =
-  | { direction: 'sent'; text: string }
-  | { direction: 'received'; message: ServerMessage };
+  { direction: 'sent'; text: string } | { direction: 'received'; message: ServerMessage };
 
 export type LogEntry = LogEntryBody & { id: number };
 

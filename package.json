@@ -8,7 +8,7 @@
       "backend"
     ],
     "catalog": {
-      "better-auth": "1.7.7"
+      "better-auth": "1.7.30"
     }
   },
   "scripts": {
@@ -28,7 +28,7 @@
     "fix:codestyle": "bun run --bun biome check --write"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.11",
     "@types/bun": "1.4.5",
     "typescript": "7.0.2"
   },

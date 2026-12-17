@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -49,12 +49,7 @@
           "options": { "namedComponents": "functionDeclaration" }
         },
         "noFloatingPromises": "error",
-        "useSortedClasses": {
-          "level": "error",
-          "options": {
-            "functions": ["clsx", "cva", "cn", "tw", "tw.*"]
-          }
-        }
+        "useTailwindSortedClasses": "error"
       },
       "style": {
         "noNonNullAssertion": "off",
@@ -75,6 +70,10 @@
       "quoteStyle": "single",
       "lineWidth": 100
     }
+  },
+  "tailwind": {
+    "mergeFunctions": ["clsx", "cn", "tw"],
+    "variantFunctions": ["cva"]
   },
   "css": {
     "parser": {

@@ -15,7 +15,7 @@ export const Route = createFileRoute('/files')({
 function RouteComponent() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4">
-      <h3 className="font-semibold text-lg">Files</h3>
+      <h3 className="text-lg font-semibold">Files</h3>
       <FileUploadForm />
       <FilesList />
       {/* Holds the socket open for as long as this page is: the list above updates from it, and
