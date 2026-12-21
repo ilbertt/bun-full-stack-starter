@@ -12,9 +12,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: ./.github/actions/prepare
 
       - name: Build
         run: bun run build
+
+      - name: Smoke test the standalone binary
+        shell: bash
+        run: |
+          app="$PWD/backend/dist/app"
+          favicon="$PWD/frontend/public/favicon.svg"
+          scratch="$(mktemp -d)"
+          cd "$scratch"
+          url=http://localhost:3010
+          # Emulate nibrun's per-app crontab without modifying the runner's crontab.
+          mkdir bin
+          printf '%s\n' '#!/bin/sh' "test \"\$1\" = - && cat > \"\$CRON_TABLE\"" > bin/crontab
+          chmod +x bin/crontab
+          export CRON_TABLE="$scratch/crontab" PATH="$scratch/bin:$PATH"
+          export NIBRUN_HOSTNAME=smoke.nibrun.app
+          printf 'NODE_ENV=production\nPORT=3010\nBASE_URL=%s\n' "$url" > .env
+          "$app" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" || true; rm -rf "$scratch"' EXIT
+
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 --max-time 2 "$url/api/health"
+          curl -fsS --max-time 5 "$url/favicon.svg" | cmp - "$favicon"
+          # Health only pings SQLite; sign-up also needs the embedded auth migrations.
+          curl -fsS --max-time 5 -o /dev/null \
+            -H "Origin: $url" -H 'Content-Type: application/json' \
+            --data '{"name":"Build smoke test","email":"smoke@example.test","password":"ci-test-account"}' \
+            "$url/api/auth/sign-up/email"
+          grep -Fx -- '*/10 * * * * /mnt/artifact/server --cron-title=expire-files' "$CRON_TABLE"
+          timeout 10s "$app" --cron-title=expire-files | grep -F 'expire-files completed'

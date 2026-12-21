@@ -30,6 +30,10 @@ const buildResult = await Bun.build({
     // omitted entirely (not set to undefined) so Bun falls back to the host platform
     ...(BACKEND_BUILD_TARGET ? { target: BACKEND_BUILD_TARGET } : {}),
     assets: [FRONTEND_DIST_DST, DB_MIGRATIONS_DIR],
+    // With bytecode, trim drops Bun's CLI, not the runtime APIs the app can use.
+    trim: true,
+    // Trim disables bunfig.toml loading by default; keep the standalone behavior.
+    autoloadBunfig: true,
   },
   // Compiles the entrypoint to JSC bytecode so the binary skips parsing on every boot.
   // Bun 1.4 lifted this to ES modules; `format` has to be spelled out because `bytecode`

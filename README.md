@@ -15,6 +15,8 @@ to check your work.
 
 ### For humans
 
+Use the Bun version pinned in [`package.json`](./package.json).
+
 ```bash
 bun install
 cp backend/.env.example backend/.env
@@ -31,9 +33,10 @@ frontend itself.
 
 ## Features
 
-- **One binary.** The frontend and the migrations are embedded, and the entrypoint is compiled to
-  bytecode, so it boots in about half the time at the cost of ~20% more size. Targets linux x64 by
-  default; `bun run build:local` compiles for the current machine.
+- **One binary.** The frontend and migrations are embedded. The build precompiles the entrypoint
+  to bytecode and trims the unused Bun CLI. It targets Linux x64 by default;
+  `bun run build:local` compiles for the current machine. We keep bytecode rather than AOT so the
+  Linux binary can also be built from macOS.
 - **Types across the wire.** The client is Eden Treaty's `treaty<App>`, typed from the server
   instance rather than a schema — a route that changes shape breaks the caller at compile time,
   and there is nothing to regenerate.
@@ -59,7 +62,7 @@ frontend itself.
   subset of `Bun.S3Client` — and a compile-time assertion keeps it that way — so moving to real
   object storage is one line in `backend/src/lib/storage/client.ts`.
 - **Scheduled file expiration.** Check “Expire after 1 minute” when uploading a file. A
-  `Bun.cron` job runs every 10 minutes and removes expired files' metadata and bytes.
+  cron job runs every 10 minutes and removes expired files' metadata and bytes.
   Unchecked uploads and existing files have no expiration.
 - **The server serves the SPA.** Every built file is registered as its own native static route, so
   Bun answers `If-None-Match` with a `304` on its own and the hashed assets are `immutable` for a
@@ -79,14 +82,9 @@ sessions stay valid across them.
 
 ### Cron jobs on nibrun
 
-Schedule jobs with `Bun.cron`; nibrun wakes the app when they are due:
-
-```ts
-await Bun.cron(entrypoint, '*/10 * * * *', 'expire-files');
-```
-
-This template cleans up expired files every 10 minutes. Jobs live in
-[crons.ts](./backend/src/crons.ts), and each run logs to the dashboard.
+The production binary registers its jobs with `crontab` on nibrun, which wakes the app when they
+are due. Elsewhere, jobs run in-process with `Bun.cron` while the server is running; the app
+doesn't modify the host's crontab. Jobs live in [crons.ts](./backend/src/crons.ts).
 
 For a versioned binary, run the **release** workflow from the Actions tab. It builds the linux x64
 binary, tags the commit it ran on with the date — `v2026.9.9-1`, and a second cut that day is `-2`
