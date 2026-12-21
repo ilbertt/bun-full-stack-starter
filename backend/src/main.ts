@@ -8,7 +8,7 @@ await runMigrations();
 // Cron jobs import services, so load them only after migrations have run.
 const { registerCrons, runCronJob } = await import('#crons.ts');
 if (!(await runCronJob())) {
-  await registerCrons(import.meta.path);
+  await registerCrons();
 
   const { createApp } = await import('#app.ts');
   const { server } = createApp().listen({
